@@ -1,0 +1,10 @@
+name: t
+on: {workflow_dispatch: {}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip -q install --disable-pip-version-check requests pillow numpy
+      - run: curl -s -m 8 https://ifconfig.me; echo
+      - run: bash t.sh

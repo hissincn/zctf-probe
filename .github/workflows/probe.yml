@@ -1,0 +1,18 @@
+name: probe
+on:
+  workflow_dispatch:
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ip
+        run: curl -s -m 15 https://ifconfig.me; echo
+      - name: home
+        run: |
+          curl -sS -m 25 -o /tmp/h.html -w "home %{http_code} %{size_download} %{time_total}\n" https://zhiliuai.org/ || true
+          head -c 200 /tmp/h.html; echo
+      - name: cap
+        run: |
+          curl -sS -m 25 -c /tmp/cj -o /tmp/c.png -w "cap %{http_code} %{size_download} %{content_type} %{time_total}\n" "https://zhiliuai.org/user/captcha/image?action=adminLogin" || true
+          file /tmp/c.png || true
+          cat /tmp/cj || true

@@ -1,0 +1,15 @@
+name: enum
+on:
+  workflow_dispatch:
+jobs:
+  e:
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip -q install --disable-pip-version-check requests pillow numpy
+      - run: python3 enum.py ${{ matrix.i }} 20 2>/dev/null

@@ -1,0 +1,25 @@
+name: run
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: script
+        default: probe.sh
+        required: false
+      args:
+        description: args
+        default: ''
+        required: false
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip -q install --disable-pip-version-check requests pillow numpy
+      - run: curl -s -m 10 https://ifconfig.me; echo
+      - run: |
+          if [ "${SCRIPT##*.}" = "py" ]; then python3 "$SCRIPT" $ARGS; else bash "$SCRIPT" $ARGS; fi 2>&1 | tail -500
+        env:
+          SCRIPT: ${{ inputs.script }}
+          ARGS: ${{ inputs.args }}
